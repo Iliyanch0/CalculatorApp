@@ -4,21 +4,40 @@ namespace GitExercise
 {
     public class Startup
     {
+        private const string Password = "abcd1234";
+
+        private static bool CheckCredentials()
+        {
+            Console.Write("Enter password: ");
+            string password = Console.ReadLine();
+            Console.Clear();
+
+            return password == Password;
+        }
+
         public static void Main()
         {
+            if (!CheckCredentials())
+            {
+                Console.WriteLine("Access denied.");
+                Console.ReadKey(true);
+                return;
+            }
+
             Console.WriteLine("Console Calculator App");
             Console.WriteLine(new string('-', 15));
 
             Console.Write("a = ");
-            double a = double.Parse(Console.ReadLine() ?? throw new InvalidOperationException());
+            double a = double.Parse(Console.ReadLine());
 
             Console.Write("b = ");
-            double b = double.Parse(Console.ReadLine() ?? throw new InvalidOperationException());
+            double b = double.Parse(Console.ReadLine());
 
-            Console.WriteLine("Choose one from the listed options:");
+            Console.WriteLine("Choose option:");
+
             foreach (string option in OptionsManager.OptionsList)
             {
-                Console.WriteLine($"\t{option}");
+                Console.WriteLine(option);
             }
 
             Console.Write("Option: ");
@@ -29,15 +48,24 @@ namespace GitExercise
                 case "a":
                     OptionsManager.Add(a, b);
                     break;
+
                 case "s":
                     OptionsManager.Subtract(a, b);
                     break;
+
                 case "m":
                     OptionsManager.Multiply(a, b);
                     break;
+
+                case "d":
+                    OptionsManager.Divide(a, b);
+                    break;
+
+                case "sabs":
+                    OptionsManager.SubtractAbs(a, b);
+                    break;
             }
 
-            Console.WriteLine("Pres any key to close the app...");
             Console.ReadKey(true);
         }
     }
